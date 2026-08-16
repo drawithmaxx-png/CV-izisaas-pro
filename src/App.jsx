@@ -6,14 +6,14 @@ import { Mail, Linkedin, Github, Instagram, Download, ArrowRight, X, PenTool, Im
 gsap.registerPlugin(ScrollTrigger);
 
 const softwareTools = [
-  { name: 'Photoshop', iconUrl: 'https://cdn.simpleicons.org/adobephotoshop/D4A843', desc: 'Retouche & Création' },
-  { name: 'Illustrator', iconUrl: 'https://cdn.simpleicons.org/adobeillustrator/D4A843', desc: 'Vectoriel & Logo' },
-  { name: 'InDesign', iconUrl: 'https://cdn.simpleicons.org/adobeindesign/D4A843', desc: 'Mise en page' },
-  { name: 'Premiere Pro', iconUrl: 'https://cdn.simpleicons.org/adobepremierepro/D4A843', desc: 'Montage Vidéo' },
-  { name: 'After Effects', iconUrl: 'https://cdn.simpleicons.org/adobeaftereffects/D4A843', desc: 'Motion Design' },
-  { name: 'Capcut', iconUrl: 'https://cdn.simpleicons.org/capcut/D4A843', desc: 'Montage Rapide' },
+  { name: 'Photoshop', iconUrl: '/logos/photoshop.svg', desc: 'Retouche & Création' },
+  { name: 'Illustrator', iconUrl: '/logos/illustrator.svg', desc: 'Vectoriel & Logo' },
+  { name: 'InDesign', iconUrl: '/logos/indesign.svg', desc: 'Mise en page' },
+  { name: 'Premiere Pro', iconUrl: '/logos/premiere.svg', desc: 'Montage Vidéo' },
+  { name: 'After Effects', iconUrl: '/logos/aftereffects.svg', desc: 'Motion Design' },
+  { name: 'Capcut', iconUrl: '/logos/capcut.svg', desc: 'Montage Rapide' },
   { name: 'Blender', iconUrl: 'https://cdn.simpleicons.org/blender/D4A843', desc: 'Modélisation 3D' },
-  { name: 'Clip Studio', iconUrl: 'https://cdn.simpleicons.org/clipstudiopaint/D4A843', desc: 'Illustration / BD' },
+  { name: 'Clip Studio', iconUrl: '/logos/clipstudio.svg', desc: 'Illustration / BD' },
 ];
 
 const App = () => {
@@ -379,8 +379,20 @@ const App = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {softwareTools.map((tool, index) => (
               <div key={index} className="tool-card bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col items-center justify-center text-center gap-3 backdrop-blur-sm group hover:border-accent/50 transition-all cursor-pointer">
-                <div className="h-12 w-12 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                  <img src={tool.iconUrl} alt={tool.name} className="w-10 h-10 object-contain drop-shadow-[0_0_10px_rgba(212,168,67,0.3)]" />
+                <div className="h-12 w-12 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 drop-shadow-[0_0_10px_rgba(212,168,67,0.3)]">
+                  <div 
+                    className="w-10 h-10 bg-[#D4A843]" 
+                    style={{
+                      WebkitMaskImage: `url(${tool.iconUrl})`,
+                      WebkitMaskSize: 'contain',
+                      WebkitMaskRepeat: 'no-repeat',
+                      WebkitMaskPosition: 'center',
+                      maskImage: `url(${tool.iconUrl})`,
+                      maskSize: 'contain',
+                      maskRepeat: 'no-repeat',
+                      maskPosition: 'center'
+                    }}
+                  />
                 </div>
                 <div>
                   <h4 className="text-sm md:text-base font-bold text-white mb-1">{tool.name}</h4>
